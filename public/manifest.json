@@ -1,0 +1,46 @@
+{
+    "name": "Wassili Route",
+    "short_name": "Wassili Route",
+    "description": "Plateforme de gestion livraisons Wassili Route — Suivi colis, runsheets, paiements.",
+    "start_url": "/dashboard",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#ffffff",
+    "theme_color": "#1E3F73",
+    "lang": "fr",
+    "icons": [
+        {
+            "src": "/images/pwa-icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/images/pwa-icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "screenshots": [],
+    "categories": ["business", "logistics"],
+    "shortcuts": [
+        {
+            "name": "Commandes",
+            "short_name": "Commandes",
+            "description": "Voir les commandes",
+            "url": "/admin/orders",
+            "icons": [{ "src": "/images/pwa-icon-192.png", "sizes": "192x192" }]
+        },
+        {
+            "name": "Ma Runsheet",
+            "short_name": "Runsheet",
+            "description": "Voir ma runsheet",
+            "url": "/driver/runsheet",
+            "icons": [{ "src": "/images/pwa-icon-192.png", "sizes": "192x192" }]
+        }
+    ],
+    "related_applications": [],
+    "prefer_related_applications": false
+}

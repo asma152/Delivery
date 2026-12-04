@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wassili Route — Hors ligne</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Inter, system-ui, sans-serif;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #2e2161, #4f46e5);
+            color: #fff;
+            padding: 24px;
+        }
+        .card {
+            background: rgba(255,255,255,.1);
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 20px;
+            padding: 32px 28px;
+            text-align: center;
+            max-width: 340px;
+            width: 100%;
+        }
+        .icon { font-size: 52px; margin-bottom: 16px; opacity: .8; }
+        h1 { font-size: 22px; font-weight: 900; margin-bottom: 8px; }
+        p  { font-size: 13px; color: rgba(255,255,255,.75); line-height: 1.6; margin-bottom: 20px; }
+        button {
+            width: 100%;
+            min-height: 46px;
+            border-radius: 12px;
+            border: none;
+            background: #fff;
+            color: #2e2161;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">📡</div>
+        <h1>Pas de connexion</h1>
+        <p>Wassili Route nécessite une connexion internet. Vérifiez votre réseau et réessayez.</p>
+        <button onclick="window.location.reload()">🔄 Réessayer</button>
+    </div>
+</body>
+</html>

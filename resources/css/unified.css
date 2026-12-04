@@ -1,0 +1,992 @@
+
+/* ================================================================
+   WASSILI ROUTE — DESIGN SYSTEM UNIFIÉ — Inter font everywhere
+   Toutes les classes partagées par TOUS les portails
+   ================================================================ */
+
+/* Force Inter sur toute la plateforme - SANS toucher aux pseudo-elements (icones) */
+* {
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+/* EXCEPTION CRITIQUE : preserves Tabler Icons webfont */
+.ti, i.ti,
+[class^="ti-"], [class*=" ti-"],
+i[class^="ti "], i[class*=" ti "] {
+    font-family: tabler-icons !important;
+}
+
+/* ——— page-content alias for izo-page (HR legacy) ——— */
+.page-content {
+    display: grid;
+    gap: 18px;
+    padding: 18px 22px 24px;
+    min-height: calc(100vh - 64px);
+}
+
+/* ——— Sidebar unifiée couleur — toutes variantes ——— */
+.hr-theme .izo-sidebar,
+.depot-theme .izo-sidebar,
+.mag-theme .izo-sidebar,
+.izo-sidebar {
+    background: #ffffff !important;
+    width: 232px !important;
+    border-right: 1px solid #E1E9F4 !important;
+    box-shadow: 4px 0 24px rgba(15,36,68,.04) !important;
+}
+
+.hr-theme .izo-main {
+    margin-left: 232px !important;
+    padding: 0 !important;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.depot-theme .izo-main,
+.mag-theme .izo-main {
+    margin-left: 232px !important;
+}
+
+/* HR topbar : remplacer le floating card par le standard */
+.hr-theme .izo-topbar {
+    height: 64px !important;
+    background: rgba(255,255,255,0.97) !important;
+    backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid #edf2f7 !important;
+    border-radius: 0 !important;
+    box-shadow: 0 1px 0 rgba(255,255,255,.8), 0 8px 28px rgba(15,23,42,.04) !important;
+    padding: 0 22px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 200 !important;
+    margin-bottom: 0 !important;
+}
+
+.hr-theme .tb-left h1 {
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    letter-spacing: -.02em !important;
+    background: linear-gradient(135deg, #14294D, #2C5AA0) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+.hr-theme .tb-left p {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: #64748b !important;
+    margin-top: 2px !important;
+}
+
+.hr-theme .izo-page,
+.hr-theme .page-content {
+    padding: 18px 22px 24px !important;
+    display: grid !important;
+    gap: 18px !important;
+}
+
+/* ——— Logo sidebar unifié ——— */
+.sb-logo-inner.logo-real {
+    width: calc(100% - 24px) !important;
+    margin: 12px !important;
+    padding: 12px 14px !important;
+    background: #ffffff !important;
+    border-radius: 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 70px !important;
+    box-shadow: 0 6px 20px rgba(0,0,0,.12) !important;
+}
+.sb-logo-inner.logo-real img {
+    max-width: 160px !important;
+    max-height: 52px !important;
+    height: auto !important;
+    object-fit: contain !important;
+}
+
+/* ——— User block sidebar unifié ——— */
+.sb-user {
+    padding: 14px !important;
+    border-top: 1px solid #E1E9F4 !important;
+    background: #F8FAFD !important;
+    margin-top: auto;
+}
+.sb-user-inner {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-bottom: 12px !important;
+    padding: 10px !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    border: 1px solid #E1E9F4 !important;
+}
+.sb-av {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg,#EEF3FA,#C7D6EA) !important;
+    color: #1E3F73 !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    display: grid !important;
+    place-items: center !important;
+    flex-shrink: 0 !important;
+    overflow: hidden !important;
+}
+.sb-av img { width:100%!important; height:100%!important; object-fit:cover!important; }
+.sb-uname { display:block!important; color:#0B1524!important; font-size:12px!important; font-weight:700!important; line-height:1.3!important; }
+.sb-urole { display:block!important; color:#8792A2!important; font-size:10px!important; font-weight:600!important; margin-top:1px!important; }
+.sb-logout {
+    width: 100% !important;
+    min-height: 42px !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    border: 1px solid #E1E9F4 !important;
+    color: #4A5568 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    cursor: pointer !important;
+    transition: .2s ease !important;
+}
+.sb-logout:hover { background:#FEF2F2!important; border-color:#FCA5A5!important; color:#991B1B!important; }
+
+/* ——— Section labels sidebar unifiés ——— */
+.sb-section {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #8792A2 !important;
+    text-transform: uppercase !important;
+    letter-spacing: .13em !important;
+    padding: 16px 14px 8px !important;
+}
+
+/* ——— Nav links sidebar unifiés ——— */
+.sb-link, .hr-theme .sb-link, .hr-theme .sb-sublink {
+    display: flex !important;
+    align-items: center !important;
+    gap: 11px !important;
+    min-height: 46px !important;
+    padding: 11px 14px !important;
+    border-radius: 13px !important;
+    color: #4A5568 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    margin-bottom: 2px !important;
+    transition: .2s ease !important;
+}
+.sb-link i { font-size: 20px !important; flex-shrink: 0 !important; }
+
+/* Les sous-menus suivent la même échelle lisible que les liens principaux. */
+.sb-integration-toggle,
+.sb-group summary {
+    min-height: 46px !important;
+    padding: 9px 14px !important;
+    font-size: 14px !important;
+}
+.sb-integration-toggle-main,
+.sb-group-toggle-main {
+    gap: 11px !important;
+    font-size: 14px !important;
+}
+.sb-integration-toggle-main i,
+.sb-integration-chevron,
+.sb-group-toggle-main i,
+.sb-chevron,
+.sb-tree-link i {
+    font-size: 18px !important;
+}
+.sb-tree-link {
+    gap: 11px !important;
+    min-height: 42px !important;
+    padding: 9px 14px !important;
+    font-size: 14px !important;
+}
+.sb-link:hover, .hr-theme .sb-link:hover {
+    background: #F4F8FC !important;
+    color: #1E3F73 !important;
+    transform: translateX(3px) !important;
+}
+.sb-link.active, .hr-theme .sb-link.active {
+    background: #EEF3FA !important;
+    color: #1E3F73 !important;
+    box-shadow: inset 3px 0 0 #C9972E !important;
+}
+
+/* ——— Topbar universelle ——— */
+.izo-topbar .tb-left h1 {
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    letter-spacing: -.02em !important;
+    background: linear-gradient(135deg, #14294D, #2C5AA0) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+.izo-topbar .tb-left p {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: #64748b !important;
+}
+
+/* ——— Badges universels ——— */
+.izo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+.izo-badge-green { background:#d1fae5; color:#065f46; border-color:#a7f3d0; }
+.izo-badge-red { background:#fee2e2; color:#7f1d1d; border-color:#fca5a5; }
+.izo-badge-orange { background:#ffedd5; color:#9a3412; border-color:#fed7aa; }
+.izo-badge-blue { background:#dbeafe; color:#1e3a8a; border-color:#93c5fd; }
+.izo-badge-purple { background:#ede9fe; color:#4c1d95; border-color:#c4b5fd; }
+.izo-badge-gray { background:#f1f5f9; color:#475569; border-color:#cbd5e1; }
+.izo-badge-yellow { background:#fef3c7; color:#78350f; border-color:#fde68a; }
+.izo-badge-teal { background:#ccfbf1; color:#134e4a; border-color:#99f6e4; }
+
+/* ——— Boutons système unifié ——— */
+.izo-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    min-height: 40px !important;
+    padding: 0 18px !important;
+    border-radius: 12px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    border: 1px solid transparent !important;
+    text-decoration: none !important;
+    transition: all .18s ease !important;
+}
+.izo-btn-primary {
+    background: linear-gradient(135deg, #14294D, #2C5AA0) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 14px rgba(20,41,77,.28) !important;
+}
+.izo-btn-primary:hover { transform:translateY(-1px)!important; box-shadow:0 6px 20px rgba(20,41,77,.36)!important; }
+.izo-btn-secondary { background:#fff!important; color:#374151!important; border-color:#d1d5db!important; }
+.izo-btn-secondary:hover { background:#f9fafb!important; }
+.izo-btn-danger { background:#fee2e2!important; color:#7f1d1d!important; border-color:#fca5a5!important; }
+.izo-btn-ghost { background:transparent!important; color:#475569!important; border-color:#e2e8f0!important; }
+
+/* ——— Alertes universelles ——— */
+.alert-success { background:#d1fae5!important; border:1px solid #6ee7b7!important; color:#065f46!important; }
+.alert-error { background:#fee2e2!important; border:1px solid #fca5a5!important; color:#7f1d1d!important; }
+.hr-theme .alert { border-radius: 14px!important; font-size: 13px!important; font-weight: 700!important; }
+
+/* ——— Mobile responsive tous portails ——— */
+@media (max-width: 800px) {
+    .izo-sidebar {
+        transform: translateX(-100%) !important;
+        transition: transform .25s cubic-bezier(.4,0,.2,1) !important;
+        position: fixed !important;
+        z-index: 300 !important;
+    }
+    body.sidebar-open .izo-sidebar { transform: translateX(0) !important; }
+    .izo-main,
+    .hr-theme .izo-main,
+    .depot-theme .izo-main,
+    .mag-theme .izo-main { margin-left: 0 !important; }
+    .mobile-menu-btn { display: flex !important; }
+    body.sidebar-open::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background: rgba(15,23,42,.5);
+        z-index: 299;
+    }
+    .hr-theme .izo-topbar {
+        flex-direction: row !important;
+        height: auto !important;
+        padding: 12px 16px !important;
+    }
+    .hr-theme .tb-search { display: none !important; }
+}
+
+/* ================================================================
+   HARMONISATION GLOBALE ADMIN — tous les modules cohérents
+   Appliqué après les styles individuels des pages
+   ================================================================ */
+
+/* ── CARDS GÉNÉRIQUES ──────────────────────────────────────────── */
+.orders-filters-card,
+.orders-table-card,
+.orders-scope-card,
+.integration-card,
+.integration-panel,
+.integration-partner-card,
+.config-hero,
+.config-card,
+.config-nav,
+.metric-chip {
+    border-radius: 16px !important;
+    border: 1px solid #edf2f7 !important;
+    box-shadow: 0 2px 12px rgba(15,23,42,.05) !important;
+}
+
+/* ── SETTINGS : navigation sidebar ──────────────────────────────── */
+.config-nav {
+    background: #fff !important;
+    padding: 12px !important;
+    border-radius: 16px !important;
+    border: 1px solid #edf2f7 !important;
+    box-shadow: 0 2px 12px rgba(15,23,42,.04) !important;
+}
+
+.config-nav-title {
+    font-size: 10px !important;
+    font-weight: 900 !important;
+    color: #94a3b8 !important;
+    text-transform: uppercase !important;
+    letter-spacing: .1em !important;
+    padding: 4px 8px 10px !important;
+}
+
+.config-nav button {
+    min-height: 38px !important;
+    padding: 0 12px !important;
+    border-radius: 11px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: #475569 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    border: none !important;
+    background: transparent !important;
+    cursor: pointer !important;
+    transition: all .15s ease !important;
+    width: 100% !important;
+    text-align: left !important;
+}
+
+.config-nav button i { font-size: 16px !important; color: #94a3b8 !important; flex-shrink: 0 !important; }
+
+.config-nav button:hover,
+.config-nav button:focus {
+    background: #f5f3ff !important;
+    color: var(--p) !important;
+}
+.config-nav button:hover i,
+.config-nav button:focus i { color: var(--p) !important; }
+
+.config-nav button.is-active {
+    background: linear-gradient(135deg, #f0eeff, #e8e4ff) !important;
+    color: var(--p) !important;
+    font-weight: 800 !important;
+    box-shadow: inset 3px 0 0 var(--p) !important;
+}
+.config-nav button.is-active i { color: var(--p) !important; }
+
+/* ── SETTINGS : cards sections ───────────────────────────────────── */
+.config-card {
+    background: #fff !important;
+    border-radius: 16px !important;
+    padding: 20px !important;
+}
+.config-card.is-active { display: grid !important; gap: 14px !important; }
+
+.section-head {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    flex-wrap: wrap !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    margin-bottom: 0 !important;
+}
+
+.section-copy h3 {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    color: #1e293b !important;
+    margin: 0 !important;
+    letter-spacing: -.02em !important;
+}
+.section-copy p { font-size: 12px !important; font-weight: 600 !important; color: #64748b !important; margin: 4px 0 0 !important; }
+
+/* ── SETTINGS : boutons config ───────────────────────────────────── */
+.config-btn {
+    min-height: 34px !important;
+    padding: 0 14px !important;
+    border-radius: 10px !important;
+    border: 1px solid #e2e8f0 !important;
+    background: #fff !important;
+    color: #334155 !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    cursor: pointer !important;
+    transition: all .15s ease !important;
+}
+.config-btn:hover { background: #f8f9ff !important; border-color: #c7d2fe !important; color: var(--p) !important; transform: translateY(-1px) !important; }
+.config-btn.primary { background: linear-gradient(135deg, var(--p), #4338ca) !important; color: #fff !important; border-color: var(--p) !important; box-shadow: 0 4px 14px rgba(46,33,97,.2) !important; }
+.config-btn.primary:hover { box-shadow: 0 6px 20px rgba(46,33,97,.3) !important; }
+.config-btn.soft { background: #f8f9ff !important; border-color: #e8edf5 !important; }
+.config-btn.tiny { min-height: 30px !important; padding: 0 10px !important; font-size: 11px !important; }
+
+/* ── SETTINGS : hero metrics ─────────────────────────────────────── */
+.config-hero {
+    background: #fff !important;
+    padding: 18px 20px !important;
+    border-radius: 16px !important;
+}
+.config-hero h2 { font-size: 20px !important; font-weight: 900 !important; color: #1e293b !important; letter-spacing: -.03em !important; margin: 6px 0 4px !important; }
+.config-hero p { font-size: 13px !important; font-weight: 500 !important; color: #64748b !important; max-width: 680px !important; }
+.config-kicker {
+    display: inline-flex !important; align-items: center !important; gap: 6px !important;
+    background: #f0eeff !important; color: var(--p) !important;
+    font-size: 10px !important; font-weight: 900 !important;
+    padding: 4px 10px !important; border-radius: 20px !important;
+    letter-spacing: .07em !important; text-transform: uppercase !important;
+}
+
+.metrics-grid { display: grid !important; grid-template-columns: repeat(4,1fr) !important; gap: 10px !important; margin-top: 14px !important; }
+.metric-chip { padding: 14px 16px !important; border-radius: 14px !important; background: #f8f9ff !important; border: 1px solid #edf2f7 !important; }
+.metric-chip span { font-size: 10px !important; font-weight: 800 !important; color: #94a3b8 !important; text-transform: uppercase !important; letter-spacing: .07em !important; }
+.metric-chip strong { font-size: 22px !important; font-weight: 900 !important; color: var(--p) !important; margin-top: 6px !important; display: block !important; line-height: 1 !important; }
+
+/* ── SETTINGS : champs formulaires ──────────────────────────────── */
+.config-card input[type=text],
+.config-card input[type=email],
+.config-card input[type=number],
+.config-card input[type=password],
+.config-card input[type=url],
+.config-card select,
+.config-card textarea,
+.config-card .form-input,
+.config-card .input-field,
+.config-card .select-field,
+.config-card .textarea-field {
+    height: auto !important;
+    min-height: 40px !important;
+    padding: 8px 12px !important;
+    border: 1.5px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    background: #f8fafc !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #1e293b !important;
+    outline: none !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    transition: border-color .15s, box-shadow .15s !important;
+}
+.config-card input:focus,
+.config-card select:focus,
+.config-card textarea:focus {
+    border-color: var(--p) !important;
+    background: #fff !important;
+    box-shadow: 0 0 0 3px rgba(46,33,97,.07) !important;
+}
+
+/* ── ORDERS : harmonisation tableau et filtres ───────────────────── */
+.orders-filters-card,
+.orders-table-card {
+    background: #fff !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+}
+
+.orders-table th {
+    background: #f8fafc !important;
+    color: #94a3b8 !important;
+    font-size: 10px !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+    letter-spacing: .07em !important;
+    padding: 10px 14px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+}
+
+.orders-table td {
+    padding: 12px 14px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: #334155 !important;
+    border-bottom: 1px solid #f8fafc !important;
+    vertical-align: middle !important;
+}
+
+.orders-table tr:hover td { background: #fafafe !important; }
+
+/* ── ORDERS : filtres inputs ─────────────────────────────────────── */
+.orders-filters-card input,
+.orders-filters-card select {
+    border: 1.5px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    background: #f8fafc !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+}
+.orders-filters-card input:focus,
+.orders-filters-card select:focus {
+    border-color: var(--p) !important;
+    background: #fff !important;
+    box-shadow: 0 0 0 3px rgba(46,33,97,.07) !important;
+}
+
+/* ── ORDERS : boutons bulk harmonisés ────────────────────────────── */
+.orders-bulk-bar {
+    background: #f8f9ff !important;
+    border: 1px solid #e8edf5 !important;
+    border-radius: 14px !important;
+    margin: 0 16px 14px !important;
+}
+
+.orders-bulk-btn {
+    border-radius: 11px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    min-height: 36px !important;
+    padding: 0 14px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+}
+
+/* ── INTEGRATIONS : harmonisation ───────────────────────────────── */
+.integration-partner-card {
+    border-radius: 16px !important;
+    background: #fff !important;
+}
+.integration-partner-brand strong {
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    color: #1e293b !important;
+}
+.integration-partner-brand small {
+    font-size: 11px !important;
+    color: #94a3b8 !important;
+    font-weight: 700 !important;
+}
+.integration-partner-info div {
+    border-radius: 12px !important;
+    background: #f8fafc !important;
+    border: 1px solid #f1f5f9 !important;
+}
+.integration-partner-info span {
+    font-size: 10px !important; color: #94a3b8 !important; font-weight: 800 !important;
+}
+.integration-partner-info strong {
+    font-size: 12px !important; color: #1e293b !important; font-weight: 800 !important;
+}
+
+.integration-mini-head h3 { font-size: 18px !important; font-weight: 900 !important; letter-spacing: -.025em !important; }
+
+/* ── SETTINGS : chips et badges ─────────────────────────────────── */
+.config-chip {
+    border-radius: 8px !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    padding: 3px 9px !important;
+    border: 1px solid !important;
+}
+.config-chip.role { background: #f0eeff !important; color: var(--p) !important; border-color: #d8d3f5 !important; }
+.config-chip.success { background: #f0fdf4 !important; color: #16a34a !important; border-color: #bbf7d0 !important; }
+.config-chip.warning { background: #fffbeb !important; color: #d97706 !important; border-color: #fde68a !important; }
+.config-chip.danger { background: #fef2f2 !important; color: #dc2626 !important; border-color: #fecaca !important; }
+.config-chip.info { background: #eff6ff !important; color: #2563eb !important; border-color: #bfdbfe !important; }
+
+/* ── ALERTS uniformes ────────────────────────────────────────────── */
+.config-alert {
+    border-radius: 12px !important;
+    padding: 12px 14px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+}
+
+/* ── GLOBAL admin form labels ────────────────────────────────────── */
+.config-shell label,
+.orders-page label,
+.integration-page label {
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    color: #475569 !important;
+    text-transform: uppercase !important;
+    letter-spacing: .05em !important;
+}
+
+/* ── Table head harmonisée (toute la plateforme) ────────────────── */
+table th {
+    background: #f8fafc !important;
+    font-size: 10px !important;
+    font-weight: 900 !important;
+    color: #94a3b8 !important;
+    text-transform: uppercase !important;
+    letter-spacing: .07em !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+}
+
+/* Boutons actions inline dans les tableaux */
+.action-btn {
+    min-height: 34px !important;
+    padding: 0 14px !important;
+    border-radius: 10px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    cursor: pointer !important;
+    border: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    transition: .15s !important;
+}
+.action-btn.primary { background: linear-gradient(135deg,var(--p),#4338ca) !important; color: #fff !important; box-shadow: 0 4px 14px rgba(46,33,97,.2) !important; }
+.action-btn.secondary { background: #fff !important; color: #334155 !important; border: 1px solid #e2e8f0 !important; }
+.action-btn.secondary:hover { background: #f8f9ff !important; color: var(--p) !important; border-color: #c7d2fe !important; }
+.action-btn.danger { background: #fef2f2 !important; color: #dc2626 !important; border: 1px solid #fecaca !important; }
+
+/* ── Orders KPI cards harmonisées ───────────────────────────────── */
+.izo-order-kpi-card {
+    border-radius: 16px !important;
+    border: 1px solid #edf2f7 !important;
+    box-shadow: 0 2px 12px rgba(15,23,42,.05) !important;
+}
+
+/* ── Pagination harmonisée ───────────────────────────────────────── */
+.pagination,
+nav[role=navigation] {
+    display: flex !important;
+    gap: 4px !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+}
+nav[role=navigation] span,
+nav[role=navigation] a {
+    min-width: 34px !important;
+    height: 34px !important;
+    border-radius: 9px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    border: 1px solid #e2e8f0 !important;
+    text-decoration: none !important;
+    color: #334155 !important;
+    background: #fff !important;
+    transition: .15s !important;
+}
+nav[role=navigation] span[aria-current=page] {
+    background: var(--p) !important;
+    color: #fff !important;
+    border-color: var(--p) !important;
+}
+nav[role=navigation] a:hover {
+    background: #f0eeff !important;
+    color: var(--p) !important;
+    border-color: #c4b5fd !important;
+}
+
+@media(max-width:768px) {
+    .config-layout { grid-template-columns: 1fr !important; }
+    .config-nav { position: relative !important; top: auto !important; }
+    .metrics-grid { grid-template-columns: repeat(2,1fr) !important; }
+}
+
+/* ================================================================
+   WASSILI ROUTE — RESPONSIVE MOBILE-FIRST COMPLET — 2026
+   Couvre tous les portails, toutes les pages
+   ================================================================ */
+
+/* ── Variables locales ───────────────────────────────────────── */
+:root {
+    --p: #2e2161;
+    --tap: 44px; /* Touch target minimum iOS/Android */
+}
+
+/* ── Global : table wrappers avec scroll horizontal ─────────── */
+.tf-table-wrap,
+.scans-table-wrap,
+.inv-table-wrap,
+[class*="-table-wrap"] {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+}
+
+/* Force toutes les tables à avoir un min-width pour éviter le
+   collapse des colonnes sur desktop mais permettre le scroll mobile */
+.tf-table { min-width: 560px; }
+
+/* ── Inputs et boutons : touch targets corrects ──────────────── */
+@media (max-width: 1024px) {
+    /* Pagination plus grande sur tablette/mobile */
+    nav[role=navigation] span,
+    nav[role=navigation] a {
+        min-width: 40px !important;
+        height: 40px !important;
+        font-size: 13px !important;
+    }
+
+    /* Action buttons dans les tableaux */
+    .action-btn {
+        min-height: var(--tap) !important;
+        padding: 0 16px !important;
+    }
+
+    /* Boutons Wassili système */
+    .izo-btn { min-height: var(--tap) !important; }
+
+    /* Boutons TF module transfert */
+    .tf-btn { min-height: var(--tap) !important; }
+    .tf-btn.sm { min-height: 40px !important; padding: 0 14px !important; }
+}
+
+/* ── Topbar : masquer éléments non essentiels ────────────────── */
+@media (max-width: 800px) {
+    .izo-topbar {
+        height: 56px !important;
+        padding: 0 14px !important;
+    }
+    .izo-topbar .tb-search { display: none !important; }
+    .izo-topbar .tb-left h1 {
+        font-size: 16px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        max-width: 160px !important;
+    }
+    .izo-topbar .tb-left p { display: none !important; }
+    .izo-topbar .tb-right { gap: 8px !important; }
+}
+
+/* ── Sidebar visible, lien plus grand au toucher ─────────────── */
+@media (max-width: 800px) {
+    .sb-link, .hr-theme .sb-link, .hr-theme .sb-sublink {
+        min-height: var(--tap) !important;
+        font-size: 14px !important;
+    }
+    .sb-section { font-size: 9px !important; }
+}
+
+/* ── Page content : réduction des marges sur mobile ─────────── */
+@media (max-width: 600px) {
+    .page-content,
+    .izo-page,
+    .hr-theme .izo-page,
+    .hr-theme .page-content,
+    .depot-theme .izo-page,
+    .mag-theme .izo-page {
+        padding: 12px 10px 16px !important;
+        gap: 12px !important;
+    }
+
+    /* Topbar adapté */
+    .izo-topbar {
+        height: 52px !important;
+        padding: 0 12px !important;
+    }
+    .izo-topbar .tb-left h1 { font-size: 15px !important; max-width: 140px !important; }
+
+    /* Metrics grid : 2 cols sur téléphone */
+    .metrics-grid {
+        grid-template-columns: repeat(2,1fr) !important;
+        gap: 8px !important;
+    }
+    .metric-chip { padding: 10px 12px !important; }
+    .metric-chip strong { font-size: 18px !important; }
+
+    /* User block sidebar : simplifier */
+    .sb-uname { font-size: 11px !important; }
+    .sb-urole { font-size: 9px !important; }
+}
+
+/* ── Grilles Accept Parcel ───────────────────────────────────── */
+@media (max-width: 640px) {
+    .ap-grid-2 { grid-template-columns: 1fr !important; }
+    .ap-card-body { padding: 16px !important; }
+    .ap-btn { width: 100% !important; min-height: var(--tap) !important; }
+}
+
+/* ── Formulaire inventaire (4 colonnes inline) ───────────────── */
+.inv-scan-grid {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1.5fr auto;
+    gap: 10px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;
+}
+@media (max-width: 700px) {
+    .inv-scan-grid { grid-template-columns: 1fr !important; }
+    .inv-scan-grid > div:last-child { display: flex; justify-content: flex-end; }
+}
+@media (max-width: 900px) and (min-width: 700px) {
+    .inv-scan-grid { grid-template-columns: 1fr 1fr; }
+    .inv-scan-grid > div:last-child { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
+}
+
+/* ── Formulaire Leg 2 (4 colonnes inline) ────────────────────── */
+.tf-leg2-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 10px;
+    align-items: end;
+}
+@media (max-width: 800px) {
+    .tf-leg2-grid { grid-template-columns: 1fr 1fr; }
+    .tf-leg2-grid > div:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+    .tf-leg2-grid { grid-template-columns: 1fr; }
+    .tf-leg2-grid > div:last-child { grid-column: 1; }
+}
+
+/* ── Chargement non-chargé (3 colonnes inline) ───────────────── */
+.tf-noncharge-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+}
+@media (max-width: 640px) {
+    .tf-noncharge-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Formulaire inventaire filtres (flex) ────────────────────── */
+@media (max-width: 600px) {
+    .inv-form-inline { flex-direction: column !important; }
+    .inv-form-inline > * { width: 100% !important; max-width: 100% !important; }
+    .inv-field, .inv-select { width: 100% !important; max-width: 100% !important; }
+}
+
+/* ── Floating trace button ───────────────────────────────────── */
+@media (max-width: 480px) {
+    [style*="position: fixed"][style*="bottom: 24px"] {
+        bottom: 14px !important;
+        right: 14px !important;
+    }
+}
+
+/* ── Notifications dropdown : ne pas déborder ───────────────── */
+@media (max-width: 480px) {
+    .izo-notification-panel {
+        right: -60px !important;
+        width: calc(100vw - 24px) !important;
+        max-width: 360px !important;
+    }
+}
+
+/* ── User menu dropdown ──────────────────────────────────────── */
+@media (max-width: 480px) {
+    .tb-user-menu {
+        right: 0 !important;
+        width: calc(100vw - 24px) !important;
+        max-width: 280px !important;
+    }
+}
+
+/* ── Scan input universel : confort mobile ───────────────────── */
+@media (max-width: 600px) {
+    .scan-input { font-size: 16px !important; height: 52px !important; }
+    .scan-submit { height: var(--tap) !important; }
+    .tf-field[data-izo-scan] { font-size: 16px !important; min-height: var(--tap) !important; }
+}
+
+/* ── Bouton caméra IzoScan : taille correcte ─────────────────── */
+.izo-cam-btn {
+    min-height: var(--tap) !important;
+    min-width: var(--tap) !important;
+}
+
+/* ── Scrollbar thin sur mobile ───────────────────────────────── */
+@media (max-width: 800px) {
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 2px; }
+}
+
+/* ── Traceability modal : tabs plus grands ───────────────────── */
+@media (max-width: 600px) {
+    #traceModal .tb-tab-btn,
+    [id*="modal"] button[class*="tab"] {
+        min-height: var(--tap) !important;
+        font-size: 13px !important;
+    }
+}
+
+/* ── Table : texte lisible sur mobile ────────────────────────── */
+@media (max-width: 600px) {
+    .orders-table th { font-size: 9px !important; padding: 8px 10px !important; }
+    .orders-table td { font-size: 12px !important; padding: 10px 10px !important; }
+    .tf-table thead th { font-size: 9px !important; padding: 8px 10px !important; }
+    .tf-table tbody td { font-size: 12px !important; padding: 10px 10px !important; }
+    .inv-table th { padding: 8px 10px !important; font-size: 9px !important; }
+    .inv-table td { padding: 10px 10px !important; font-size: 12px !important; }
+    .scans-table th { padding: 8px 10px !important; font-size: 9px !important; }
+    .scans-table td { padding: 10px 10px !important; font-size: 12px !important; }
+}
+
+/* ── Hero de scan sur mobile (magasinier) ────────────────────── */
+@media (max-width: 480px) {
+    .scan-hero { padding: 20px 16px 16px !important; gap: 10px !important; }
+    .scan-hero-title { font-size: 17px !important; }
+    .scan-form-body { padding: 16px !important; }
+    .scan-input { padding: 0 48px 0 14px !important; }
+}
+
+/* ── Dashboard KPI grid (dépôt / admin) ─────────────────────── */
+.dd-kpi-grid, .dd-quick-links {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important;
+}
+@media (max-width: 480px) {
+    .dd-kpi-grid, .dd-quick-links {
+        grid-template-columns: 1fr 1fr !important;
+    }
+}
+
+/* ── Config cards et boutons sur mobile ──────────────────────── */
+@media (max-width: 640px) {
+    .config-btn { min-height: var(--tap) !important; }
+    .config-card { padding: 14px !important; }
+}
+
+/* ── Empêcher le zoom iOS sur les inputs (font-size >= 16px) ─── */
+@media (max-width: 768px) {
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    input[type="password"],
+    input[type="date"],
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+}
+
+/* ── HR thème : correction spécifique mobile ─────────────────── */
+@media (max-width: 800px) {
+    .hr-theme .izo-topbar {
+        padding: 0 14px !important;
+        height: 56px !important;
+    }
+    .hr-theme .tb-search { display: none !important; }
+}

@@ -1,0 +1,60 @@
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+.env.backup
+.env.production
+/ (2).env
+.phpactor.json
+.phpunit.result.cache
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+Thumbs.db
+
+# Fichiers générés par Laravel en production (ne pas versionner)
+bootstrap/cache/*.php
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/logs/*
+
+# SQLite local (utiliser MySQL en production)
+database/database.sqlite
+
+# Snapshots / sauvegardes locales
+storage/snapshots/
+storage/backups/
+storage/app/backups/
+
+# Fichiers privés et documents téléversés (identités, RIB, photos de profil)
+storage/app/private/*
+!storage/app/private/.gitignore
+storage/app/public/*
+!storage/app/public/.gitignore
+
+# Exports temporaires
+storage/app/exports/
+
+# Données temporaires locales et résultats de capture/tests
+/.tmp/
+/test-results/
+*test_output.json
+/captures-annonce/

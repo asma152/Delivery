@@ -1,0 +1,14 @@
+# ══════════════════════════════════════════════════════════════════
+#  Wassili Route — Crontab VPS
+#  Ajouter avec : crontab -e  (utilisateur www-data ou votre user)
+# ══════════════════════════════════════════════════════════════════
+
+# Laravel Scheduler — toutes les minutes (OBLIGATOIRE)
+* * * * * www-data php /var/www/wassili-route/artisan schedule:run >> /dev/null 2>&1
+
+# Backup MySQL manuel supplémentaire (en plus du backup Laravel)
+# Tous les jours à 1h du matin — stocké dans /backups/mysql/
+0 1 * * * www-data mysqldump --defaults-file=/etc/mysql/wassili-route-backup.cnf isoedelivery | gzip > /backups/mysql/wassili_route_$(date +\%Y\%m\%d_\%H\%M\%S).sql.gz 2>/dev/null
+
+# Nettoyage backups MySQL > 30 jours
+0 2 * * * www-data find /backups/mysql/ -name "*.sql.gz" -mtime +30 -delete 2>/dev/null

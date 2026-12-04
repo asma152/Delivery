@@ -1,0 +1,73 @@
+# ═══════════════════════════════════════════════════════════════
+#  MySQL 8.0 — Wassili Route Production (5 000+ commandes/jour)
+#  Fichier : /etc/mysql/conf.d/wassili-route.cnf
+#  Adapter innodb_buffer_pool_size selon la RAM disponible :
+#    4 Go RAM  → 2G
+#    8 Go RAM  → 5G
+#    16 Go RAM → 10G
+# ═══════════════════════════════════════════════════════════════
+
+[mysqld]
+
+# ── Identité ─────────────────────────────────────────────────
+default-authentication-plugin = mysql_native_password
+character-set-server           = utf8mb4
+collation-server               = utf8mb4_unicode_ci
+
+# ── InnoDB (moteur principal) ─────────────────────────────────
+# Mettre 70-80% de la RAM disponible
+innodb_buffer_pool_size    = 2G
+innodb_buffer_pool_instances = 4
+innodb_log_file_size       = 256M
+innodb_log_buffer_size     = 64M
+innodb_flush_log_at_trx_commit = 2   # 1=safe, 2=perf+99% safe
+innodb_flush_method        = O_DIRECT
+innodb_io_capacity         = 2000
+innodb_io_capacity_max     = 4000
+innodb_read_io_threads     = 8
+innodb_write_io_threads    = 8
+
+# ── Connexions ───────────────────────────────────────────────
+max_connections            = 300     # Laravel pool × workers × procs
+max_connect_errors         = 10000
+wait_timeout               = 600
+interactive_timeout        = 600
+connect_timeout            = 10
+
+# ── Query cache (MySQL 8 : désactivé par défaut, OK) ─────────
+# Le query cache MySQL 5.x est supprimé en MySQL 8.
+# Utiliser Redis pour le caching applicatif (déjà configuré).
+
+# ── Buffer sizes ─────────────────────────────────────────────
+key_buffer_size            = 64M
+sort_buffer_size           = 4M
+read_buffer_size           = 2M
+read_rnd_buffer_size       = 4M
+join_buffer_size           = 4M
+tmp_table_size             = 64M
+max_heap_table_size        = 64M
+
+# ── Slow query log ───────────────────────────────────────────
+slow_query_log             = 1
+slow_query_log_file        = /var/log/mysql/slow.log
+long_query_time            = 1       # log si > 1 seconde
+log_queries_not_using_indexes = 1   # très utile pour détecter les N+1
+
+# ── Binary log (pour réplication/backup) ─────────────────────
+log_bin                    = /var/log/mysql/mysql-bin
+binlog_expire_logs_seconds = 604800  # 7 jours
+max_binlog_size            = 100M
+sync_binlog                = 1
+
+# ── Sécurité ─────────────────────────────────────────────────
+local_infile               = 0
+symbolic-links             = 0
+
+# ── Performance Schema (monitoring) ──────────────────────────
+performance_schema         = ON
+
+[mysql]
+default-character-set = utf8mb4
+
+[client]
+default-character-set = utf8mb4

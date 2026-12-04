@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" rx="36" fill="#EEF4FF"/>
+  <path d="M82 360L212 242H582L718 360V394H82V360Z" fill="#D7E3FF"/>
+  <rect x="140" y="180" width="520" height="180" rx="22" fill="#F8FBFF" stroke="#C9D7F6" stroke-width="10"/>
+  <rect x="176" y="214" width="162" height="112" rx="16" fill="#DCE7FB"/>
+  <rect x="362" y="214" width="110" height="112" rx="16" fill="#EAF1FF"/>
+  <rect x="494" y="214" width="132" height="112" rx="16" fill="#DCE7FB"/>
+  <path d="M196 168L400 98L606 168" stroke="#6B5AE0" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="214" y="260" width="86" height="66" rx="10" fill="#92A8E8"/>
+  <rect x="386" y="238" width="62" height="88" rx="10" fill="#B8C8F5"/>
+  <rect x="520" y="250" width="80" height="76" rx="10" fill="#92A8E8"/>
+  <path d="M120 392H684" stroke="#8799C9" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="182" cy="392" r="24" fill="#667EEA"/>
+  <circle cx="612" cy="392" r="24" fill="#667EEA"/>
+  <text x="400" y="446" text-anchor="middle" fill="#344054" font-family="Arial, sans-serif" font-size="34" font-weight="700">Dépôt Wassili Route</text>
+</svg>

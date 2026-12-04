@@ -1,0 +1,1852 @@
+/* ════════════════════════════════════════════════════════════════════
+   RESET GLOBAL — annule les breakpoints legacy de app.css qui
+   cassent la sidebar sur mobile (1024px → position:static, 2 col grid)
+   ════════════════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+
+    /* Annule le position:static de 1024px */
+    .izo-app {
+        flex-direction: row !important;
+    }
+
+    /* Sidebar TOUJOURS fixe sur mobile */
+    .izo-sidebar {
+        position: fixed !important;
+        inset: 0 auto 0 0 !important;
+    }
+
+    /* Annule la grille 2 colonnes legacy du breakpoint 1024px */
+    .sb-nav {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: unset !important;
+    }
+
+    .sb-section,
+    .sb-integration-group {
+        grid-column: unset !important;
+        width: 100% !important;
+    }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   Wassili Route — CSS Mobile Universel
+   ✦ RÈGLE ABSOLUE : zéro règle sans @media — le desktop ne change PAS
+   ✦ Couvre : Admin · Commercial · Expéditeur · HR · Livreur · Magasinier
+   ✦ Breakpoints :
+       900px  → sidebar cachée, hamburger affiché
+       768px  → contenu 1 colonne, tables scrollables
+       480px  → typo compacte, padding minimal
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ────────────────────────────────────────────────────────────────────
+   0. BASE MOBILE — overflow, scroll fluide, viewport stable
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+
+    /* Empêche le scroll horizontal parasite */
+    html, body {
+        overflow-x: hidden !important;
+        width: 100% !important;
+        /* Scroll fluide (momentum scroll iOS) */
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Évite que le contenu sorte de l'écran quand la sidebar est ouverte */
+    body.sidebar-open {
+        overflow: hidden !important;
+    }
+
+    /* Évite le "jump" de la scrollbar */
+    .izo-main {
+        overflow-x: hidden !important;
+        min-height: 100dvh !important;  /* dvh = dynamic viewport height (gère la barre Chrome) */
+    }
+
+    /* Tous les éléments restent dans leur conteneur */
+    * {
+        max-width: 100vw;
+        word-break: break-word;
+    }
+
+    /* Tables et contenus larges : scroll horizontal doux */
+    .izo-page > * {
+        min-width: 0 !important;
+    }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   1. SAFE AREA — notch iPhone, poinçon Android
+   ──────────────────────────────────────────────────────────────────── */
+@supports (padding: env(safe-area-inset-top)) {
+    @media (max-width: 900px) {
+        .izo-topbar {
+            padding-top: max(10px, env(safe-area-inset-top)) !important;
+        }
+        body {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        #traceFloatBtn {
+            bottom: calc(max(16px, env(safe-area-inset-bottom)) + 4px) !important;
+        }
+    }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   2. SIDEBAR — drawer slide-in propre
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+
+    /* Réinitialise les conflits legacy (left / transform mixés) */
+    .izo-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        width: 280px !important;
+        transform: translateX(-100%) !important;
+        transition: transform .28s cubic-bezier(.4, 0, .2, 1) !important;
+        z-index: 9999 !important;
+        will-change: transform;
+        overscroll-behavior: contain;
+        box-shadow: none !important;
+    }
+
+    body.sidebar-open .izo-sidebar {
+        transform: translateX(0) !important;
+        box-shadow: 6px 0 40px rgba(15, 23, 42, .22) !important;
+    }
+
+    /* Overlay semi-transparent */
+    .izo-sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9998;
+        background: rgba(15, 23, 42, .5);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+    }
+
+    body.sidebar-open .izo-sidebar-overlay {
+        display: block;
+        animation: izoOverlayIn .22s ease;
+    }
+
+    @keyframes izoOverlayIn {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+    }
+
+    /* Contenu principal plein écran */
+    .izo-main {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Nav sidebar: 1 COLONNE — jamais de grille sur mobile */
+    .sb-nav {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 2px !important;
+        padding: 6px 10px 16px !important;
+        /* Reset total de la grille 2 col legacy */
+        grid-template-columns: unset !important;
+    }
+
+    .sb-section {
+        grid-column: unset !important;
+        padding: 14px 10px 6px !important;
+    }
+
+    .sb-integration-group {
+        grid-column: unset !important;
+        margin-left: 0 !important;
+    }
+
+    /* Bouton hamburger */
+    .mobile-menu-btn {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 40px !important;
+        height: 40px !important;
+        border-radius: 12px !important;
+        border: 1px solid #e2e8f0 !important;
+        background: #f8fafc !important;
+        color: #475569 !important;
+        font-size: 20px !important;
+        flex-shrink: 0 !important;
+        margin-right: 6px !important;
+    }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   3. TOPBAR — barre compacte 56px, 1 seule ligne
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+
+    .izo-topbar {
+        height: auto !important;
+        min-height: 56px !important;
+        padding: 8px 12px !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+    }
+
+    /* Titre: 1 ligne tronquée */
+    .tb-left {
+        flex: 1 !important;
+        min-width: 0 !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 0 !important;
+    }
+
+    .tb-left h1 {
+        font-size: 15px !important;
+        font-weight: 800 !important;
+        letter-spacing: -.01em !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        max-width: 180px !important;
+        background: linear-gradient(135deg, #1e1545, #4f46e5) !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+    }
+
+    /* Cacher le sous-titre */
+    .tb-left p { display: none !important; }
+
+    /* Droite de la topbar — toujours sur UNE ligne, collée à droite */
+    .tb-right {
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        flex-shrink: 0 !important;
+        flex-wrap: nowrap !important;
+        margin-left: auto !important;  /* colle à droite même sans flex justify */
+    }
+
+    /* Cacher la recherche et les labels utilisateur */
+    .tb-search    { display: none !important; }
+    .tb-user-copy { display: none !important; }
+    .tb-user .ti-chevron-down { display: none !important; }
+
+    /* Avatar utilisateur: cercle 40px */
+    .tb-user {
+        padding: 0 !important;
+        height: 40px !important;
+        width: 40px !important;
+        min-width: 40px !important;
+        border-radius: 50% !important;
+        border: 1px solid #e2e8f0 !important;
+    }
+
+    /* Chips metadata et dates → cachés sur mobile (sidebar ou pas nécessaire) */
+    .sh-meta-pill,
+    .cm-meta-pill,
+    .driver-date {
+        display: none !important;
+    }
+
+    /* Chip dépôt (Bizerte, etc.) → gardé mais compact : icône + texte court */
+    .depot-meta-pill,
+    .mag-meta-pill {
+        min-height: 36px !important;
+        padding: 0 10px !important;
+        font-size: 11px !important;
+        font-weight: 800 !important;
+        border-radius: 10px !important;
+        white-space: nowrap;
+        max-width: 110px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   4. PAGE — padding réduit
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+
+    .izo-page { padding: 10px !important; }
+    .alert     { margin: 10px 10px 0 !important; }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   5. GRILLES CONTENU → 1 ou 2 colonnes selon le contexte
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+    /* KPIs : 2 colonnes (côte à côte lisible) */
+    .sp-kpis,
+    .sd-kpis,
+    .iz-kpis,
+    .stat-grid,
+    .icc-stats,
+    .izo-pilot-stats,
+    .metrics-grid {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    /* Grilles 2 panneaux → 1 colonne */
+    .board-grid,
+    .sd-main,
+    .sd-pay-grid,
+    .ship-layout,
+    .ship-rate-panels,
+    .ship-doc-row,
+    .ship-grid,
+    .config-layout,
+    .roles-grid-2,
+    .announcement-panel,
+    .iz-partner-grid,
+    .icc-grid,
+    .icc-filters,
+    .izo-pilot-grid,
+    .izo-pilot-filters,
+    .izo-network-grid,
+    .izo-network-hero,
+    .integration-charts-grid,
+    .integration-partner-grid,
+    .detail-grid,
+    .split-grid,
+    .depot-grid,
+    .status-grid,
+    .preference-grid,
+    .integration-grid,
+    .rule-grid,
+    .form-grid,
+    .form-grid.cols-3,
+    .form-grid.cols-4,
+    .alerts-grid,
+    .toolbar-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Spans larges → full width */
+    .chart-card.wide,
+    .chart-card.medium,
+    .chart-card.compact,
+    .detail-card.main,
+    .detail-card.lots,
+    .detail-card.recent {
+        grid-column: 1 / -1 !important;
+    }
+
+    /* QA card: empiler verticalement */
+    .qa {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+
+    .qa-logo { display: none !important; }
+
+    /* Rôles */
+    .role-fields-row {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .role-check-grid-4 {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    /* Check grids */
+    .check-grid,
+    .check-grid.cols-4,
+    .city-grid {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    /* Nav de config: scroll horizontal */
+    .config-nav {
+        position: static !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        gap: 4px !important;
+        padding: 8px 6px !important;
+        white-space: nowrap !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none;
+        border-radius: 14px !important;
+    }
+
+    .config-nav::-webkit-scrollbar { display: none; }
+
+    .config-nav button {
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+    }
+
+    .config-nav-title { display: none !important; }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   6. TABLES — scroll horizontal, cellules compactes
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+    /* Wrapper scroll */
+    .izo-page .table-wrap,
+    .izo-page [class$="-table-wrap"],
+    .izo-page [class*="-table-wrap"],
+    .izo-page .role-table-wrap,
+    .izo-page .sd-city-wrap,
+    .izo-page .icc-table-wrap,
+    .izo-page .izo-pilot-table-wrap {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        border-radius: 12px !important;
+    }
+
+    /* Cellules plus petites */
+    .izo-page table td {
+        padding: 8px 10px !important;
+        font-size: 12px !important;
+    }
+
+    .izo-page table th {
+        padding: 8px 10px !important;
+        font-size: 9px !important;
+    }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   7. HEADERS GRADIENT DES PAGES — compact + empilé
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+    /* Tous les headers gradient génériques des pages */
+    .sp-header,
+    .ip-header,
+    .iz-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+        padding: 14px 16px !important;
+    }
+
+    .sp-header h2,
+    .ip-header h1,
+    .iz-header h1 {
+        font-size: 16px !important;
+    }
+
+    .sp-header-btns,
+    .ip-header-btns,
+    .iz-header-btns {
+        width: 100% !important;
+        flex-wrap: wrap !important;
+    }
+
+    .sp-btn,
+    .ip-btn,
+    .iz-btn {
+        flex: 1 !important;
+        justify-content: center !important;
+        min-height: 40px !important;
+    }
+
+    /* Header détail expéditeur */
+    .sd-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        padding: 16px !important;
+    }
+
+    .sd-actions {
+        width: 100% !important;
+        flex-wrap: wrap !important;
+    }
+
+    .sd-btn {
+        flex: 1 !important;
+        justify-content: center !important;
+        min-height: 40px !important;
+    }
+
+    /* Header formulaire expéditeur */
+    .ship-shell {
+        padding: 14px !important;
+    }
+
+    .ship-top {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+
+    .ship-top-actions {
+        width: 100% !important;
+        flex-wrap: wrap !important;
+    }
+
+    .ship-btn {
+        flex: 1 !important;
+        justify-content: center !important;
+        min-height: 44px !important;
+    }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   8. FILTRES / TOOLBARS — empilés verticalement
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+    .sp-filters,
+    .ip-toolbar-card,
+    .ip-search-wrap {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .sp-search-wrap,
+    .ip-input.wide {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .sp-select,
+    .ip-input {
+        width: 100% !important;
+    }
+
+    .sp-filter-btn,
+    .ip-search-btn {
+        width: 100% !important;
+        justify-content: center !important;
+    }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   9. MODALS — plein écran sur mobile
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+    .integration-mini-panel,
+    .config-modal-panel,
+    .payment-modal {
+        width: 96vw !important;
+        max-height: 88vh !important;
+        border-radius: 20px !important;
+        margin: 0 auto !important;
+    }
+
+    .integration-mini-head {
+        padding: 16px 18px 12px !important;
+    }
+
+    .integration-mini-head h3 { font-size: 17px !important; }
+
+    .integration-form-shell-simple,
+    .integration-mini-body .integration-form-shell-simple {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   10. PILOTAGE / INTEGRATIONS — adaptations spécifiques
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+    /* Pilotage hero */
+    .integration-dashboard-hero {
+        grid-template-columns: 1fr !important;
+        padding: 16px !important;
+    }
+
+    .hero-copy h1 {
+        font-size: 20px !important;
+    }
+
+    .hero-side {
+        justify-items: start !important;
+    }
+
+    /* Toolbar pilotage */
+    .toolbar-grid {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .toolbar-footer {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .toolbar-actions {
+        flex-wrap: wrap !important;
+    }
+
+    .toolbar-actions .dashboard-btn {
+        flex: 1 !important;
+        justify-content: center !important;
+    }
+
+    /* KPI cards intégrations */
+    .iz-kpis,
+    .integration-kpi-grid {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    /* Alertes */
+    .alerts-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Charts */
+    .integration-charts-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Cards partenaires */
+    .iz-partner-grid,
+    .integration-partner-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Stats partenaire: 2 colonnes */
+    .iz-pcard-stats {
+        grid-template-columns: 1fr 1fr !important;
+    }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   11. DASHBOARD — stats cards
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+    .stat-card strong { font-size: 24px !important; }
+    .stat-icon { width: 42px !important; height: 42px !important; font-size: 22px !important; }
+
+    /* Dashboard sections */
+    .dash { gap: 10px !important; }
+    .panel { padding: 14px !important; }
+
+    /* Wassili Network hero */
+    .izo-network-hero {
+        padding: 16px !important;
+    }
+
+    .izo-network-hero h2 { font-size: 18px !important; }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   12. TOUCH TARGETS — minimum 44 × 44 px (Apple/Google guidelines)
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+    /* Liens sidebar : 1 ligne, jamais de wrapping */
+    .sb-link {
+        min-height: 46px !important;
+        padding: 0 14px !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        border-radius: 12px !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        width: 100% !important;
+    }
+
+    .sb-link span {
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    .sb-link i {
+        font-size: 20px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .sb-tree-link {
+        min-height: 42px !important;
+        padding: 0 12px 0 16px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    .sb-integration-toggle {
+        min-height: 44px !important;
+        padding: 0 10px !important;
+    }
+
+    .sp-icon-btn,
+    .ip-icon-btn,
+    .iz-pcard-btn,
+    .tb-bell,
+    .config-btn,
+    .ship-btn,
+    .sd-btn,
+    .sp-btn,
+    .ip-btn,
+    .iz-btn,
+    .izo-cam-btn,
+    .alert-icon-btn,
+    .icon-close {
+        min-height: 44px !important;
+        touch-action: manipulation;
+    }
+
+    .sp-icon-btn,
+    .ip-icon-btn,
+    .tb-bell,
+    .icon-close {
+        width: 44px !important;
+    }
+
+    /* Inputs plus grands pour éviter le zoom iOS */
+    .izo-page input,
+    .izo-page select,
+    .izo-page textarea,
+    .ship-input,
+    .ship-select,
+    .ship-textarea,
+    .sp-search-input,
+    .sp-select,
+    .ip-input,
+    .field input,
+    .field select,
+    .field textarea,
+    .toolbar-field input,
+    .toolbar-field select {
+        font-size: 16px !important; /* évite le zoom iOS sur focus */
+        min-height: 44px !important;
+    }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   13. NOTIFICATION PANEL — plein écran mobile
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+    .izo-notification-panel {
+        left: 8px !important;
+        right: 8px !important;
+        width: auto !important;
+        top: 64px !important;
+        max-height: 70vh !important;
+    }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   14. BOUTON FLOTTANT — positionné en bas à droite
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+    #traceFloatBtn {
+        bottom: 16px !important;
+        right: 14px !important;
+    }
+
+    #traceFloatBtn button {
+        width: 48px !important;
+        height: 48px !important;
+        font-size: 20px !important;
+    }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   15. TYPOGRAPHY TRÈS PETITS ÉCRANS (iPhone SE, 375px)
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+
+    .izo-page { padding: 8px !important; }
+
+    .izo-topbar { padding: 8px 10px !important; }
+
+    .tb-left h1 { font-size: 14px !important; max-width: 140px !important; }
+
+    /* KPI values plus petits */
+    .sp-kpi-val,
+    .sd-kpi-val,
+    .iz-kpi-val { font-size: 18px !important; }
+
+    .sp-kpi-label,
+    .sd-kpi-label,
+    .iz-kpi-label { font-size: 9px !important; }
+
+    /* Stats cards */
+    .stat-card strong { font-size: 20px !important; }
+
+    /* 1 colonne pour tout sur très petits écrans */
+    .sp-kpis,
+    .sd-kpis,
+    .iz-kpis,
+    .metrics-grid,
+    .icc-stats,
+    .integration-kpi-grid {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    /* Modals */
+    .integration-mini-panel,
+    .config-modal-panel {
+        width: 99vw !important;
+        border-radius: 16px !important;
+    }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   16. LANDSCAPE MOBILE — scan caméra et sidebar
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) and (orientation: landscape) {
+
+    .izo-topbar {
+        min-height: 48px !important;
+    }
+
+    /* Scanner caméra : frame plus petit pour laisser les boutons visibles */
+    #izoCamModal .izo-cam-frame {
+        width: min(55vw, 320px) !important;
+    }
+
+    /* Sidebar : scroll si trop d'items */
+    .izo-sidebar {
+        overflow-y: auto !important;
+    }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   17. PAIEMENTS OPÉRATIONS — page ip-page
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+    .ip-page { gap: 10px !important; }
+
+    .ip-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        padding: 14px !important;
+    }
+
+    .ip-header-btns {
+        width: 100% !important;
+        flex-wrap: wrap !important;
+    }
+
+    .ip-btn {
+        flex: 1 !important;
+        justify-content: center !important;
+        font-size: 12px !important;
+    }
+
+    .ip-toolbar-card {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 10px !important;
+    }
+
+    .ip-search-wrap {
+        flex-direction: column !important;
+    }
+
+    .ip-input.wide { min-width: 0 !important; }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   18. SIDEBAR DRIVER / MAGASINIER / HR (même structure .izo-sidebar)
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+
+    /* Les mêmes règles s'appliquent — la structure est identique */
+
+    /* Driver portal : runsheet plein écran */
+    .run-page,
+    .driver-page {
+        padding: 8px !important;
+    }
+
+    /* Scan depot : plein écran */
+    .scan-page {
+        padding: 8px !important;
+    }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   19. EXPÉDITEUR — dashboard shipper
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+    /* Shipper dashboard cards */
+    .sh-kpi-row {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    /* Table expéditeurs */
+    .sh-card { border-radius: 12px !important; }
+
+    /* Shipper detail */
+    .sd-kpis {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .sd-main {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Formulaire profil */
+    .ship-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Sidebar expéditeur masquée */
+    .ship-side {
+        display: none !important;
+    }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   20. COMMERCIAL — dashboard
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+    .sd-kpi-row,
+    .sh-kpi-row {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .sd-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   21. RÉDUCTION MOUVEMENT
+   ──────────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+
+    .izo-sidebar,
+    .izo-sidebar-overlay,
+    #traceFloatBtn button {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   22. COMPACITÉ UNIVERSELLE — blocs, textes, icônes, espacement
+   Couvre TOUS les espaces : Admin · Expéditeur · Commercial · Dépôt
+   Cible : padding divisé, valeurs lisibles, icônes proportionnelles
+   ════════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+
+    /* ── Espacement global des pages ─────────────────────────── */
+    .izo-page,
+    .depot-page,
+    .sp-page,
+    .sd-page,
+    .ip-page,
+    .ship-form-page,
+    .config-shell,
+    .integration-command-center,
+    .integration-page,
+    .dash,
+    .intpay-page {
+        gap: 8px !important;
+    }
+
+    /* ── Cards génériques : padding réduit ───────────────────── */
+    .mini-card,
+    .config-card,
+    .sp-card,
+    .sd-card,
+    .ip-table-card,
+    .iz-section-head,
+    .iz-partner-card,
+    .integration-section-card,
+    .integration-toolbar-card,
+    .integration-kpi-card,
+    .alert-card,
+    .chart-card,
+    .detail-card,
+    .detail-lot-card,
+    .panel,
+    .qa,
+    .stat-card,
+    .icc-card,
+    .icc-panel,
+    .izo-pilot-panel,
+    .izo-pilot-stat,
+    .izo-network-card,
+    .izo-network-post,
+    .izo-network-widget,
+    .roles-add-card,
+    .role-edit-card .role-edit-body,
+    .role-edit-card .role-edit-footer,
+    .role-edit-card .role-edit-header {
+        padding: 10px 12px !important;
+    }
+
+    /* Section cards (ship-section, config-card...) */
+    .ship-section,
+    .ship-side-card {
+        padding: 12px !important;
+    }
+
+    /* Panel head : compact */
+    .sd-panel-head,
+    .sp-table-head,
+    .ip-table-head,
+    .iz-section-head,
+    .section-head,
+    .modal-head {
+        padding: 8px 12px !important;
+    }
+
+    /* ── Titres de section ───────────────────────────────────── */
+    .section-copy h3,
+    .sd-panel-head h3,
+    .sp-table-head h3,
+    .ip-table-head h2,
+    .ship-head h3,
+    .panel h3,
+    .icc-panel h3,
+    .izo-pilot-panel h3,
+    .izo-network-card h3,
+    .mini-card h4,
+    .role-edit-title span,
+    .section-copy h2,
+    .iz-section-head h2 {
+        font-size: 13px !important;
+        font-weight: 800 !important;
+        line-height: 1.3 !important;
+    }
+
+    /* ── Sous-titres, méta-textes ─────────────────────────────── */
+    .section-copy p,
+    .sd-panel-head p,
+    .ship-head p,
+    .panel p,
+    .mini-card p,
+    .izo-network-card p,
+    .izo-pilot-panel p,
+    .toolbar-note,
+    .telemetry-note,
+    .ship-help,
+    .config-alert,
+    .role-access-label {
+        font-size: 11px !important;
+        line-height: 1.45 !important;
+    }
+
+    /* ── KPI values : lisibles mais compacts ─────────────────── */
+    .sp-kpi-val,
+    .sd-kpi-val {
+        font-size: 20px !important;
+        margin-top: 6px !important;
+        line-height: 1 !important;
+    }
+
+    .sp-kpi-label,
+    .sd-kpi-label,
+    .kpi-label-row h3,
+    .integration-kpi-card span {
+        font-size: 9px !important;
+        letter-spacing: .04em !important;
+    }
+
+    .integration-kpi-card strong,
+    .icc-card strong,
+    .izo-pilot-stat strong,
+    .alert-count {
+        font-size: 20px !important;
+        line-height: 1 !important;
+    }
+
+    .stat-card strong {
+        font-size: 20px !important;
+        margin-top: 6px !important;
+    }
+
+    .stat-card span { font-size: 11px !important; }
+
+    /* ── Icônes KPI : 32px au lieu de 40-54px ───────────────── */
+    .sp-kpi-icon,
+    .sd-kpi-icon,
+    .kpi-icon,
+    .stat-icon,
+    .iz-kpi-icon,
+    .izo-pilot-stat i {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 16px !important;
+        border-radius: 9px !important;
+    }
+
+    /* ── Labels de champs ────────────────────────────────────── */
+    .ship-label,
+    .field label,
+    .toolbar-field label,
+    .config-chip,
+    .role-access-label,
+    .integration-label {
+        font-size: 10px !important;
+        letter-spacing: .04em !important;
+    }
+
+    /* ── Inputs : hauteur 40px sur mobile (pas 44px pour compacter) */
+    .ship-input,
+    .ship-select,
+    .ship-textarea,
+    .field input,
+    .field select,
+    .toolbar-field input,
+    .toolbar-field select,
+    .config-btn,
+    .sp-search-input,
+    .sp-select,
+    .ip-input,
+    .intpay-input {
+        min-height: 40px !important;
+        font-size: 14px !important; /* garde 14px pour éviter zoom iOS */
+        padding: 0 10px !important;
+    }
+
+    .ship-textarea,
+    .field textarea {
+        min-height: 72px !important;
+        padding: 8px 10px !important;
+        font-size: 14px !important;
+    }
+
+    /* ── Boutons : 38px compact mais cliquables ──────────────── */
+    .config-btn,
+    .ship-btn,
+    .sd-btn,
+    .sp-btn,
+    .sp-filter-btn,
+    .ip-btn,
+    .ip-search-btn,
+    .iz-btn,
+    .iz-pcard-btn,
+    .dashboard-btn,
+    .izo-cam-btn,
+    .alert-actions .dashboard-btn {
+        min-height: 38px !important;
+        font-size: 12px !important;
+        padding: 0 12px !important;
+        border-radius: 9px !important;
+    }
+
+    /* ── Chips / badges : petits et lisibles ─────────────────── */
+    .sp-chip,
+    .ip-chip,
+    .sd-chip,
+    .config-chip,
+    .ship-chip,
+    .iz-status-badge,
+    .badge,
+    .hero-pill,
+    .alert-actions .badge {
+        font-size: 10px !important;
+        padding: 2px 7px !important;
+        min-height: auto !important;
+    }
+
+    /* ── Statuts ─────────────────────────────────────────────── */
+    .sp-status,
+    .sd-status-badges .sd-chip {
+        font-size: 10px !important;
+        padding: 2px 7px !important;
+    }
+
+    /* ── Avatar sidebar user ─────────────────────────────────── */
+    .sd-av {
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 16px !important;
+        border-radius: 12px !important;
+    }
+
+    .sd-name { font-size: 14px !important; }
+    .sd-meta { font-size: 11px !important; gap: 5px !important; }
+
+    /* ── Headers gradient pages : titre compact ──────────────── */
+    .sp-header h2,
+    .ip-header h1,
+    .iz-header h1 {
+        font-size: 15px !important;
+        font-weight: 800 !important;
+    }
+
+    .sp-header p,
+    .ip-header p,
+    .iz-header p {
+        font-size: 11px !important;
+        margin-top: 2px !important;
+    }
+
+    /* ── Cartes partenaires intégrations ─────────────────────── */
+    .iz-pcard-head { padding: 12px 14px !important; }
+    .iz-pcard-logo, .iz-pcard-logo img {
+        width: 36px !important;
+        height: 36px !important;
+        border-radius: 10px !important;
+    }
+    .iz-pcard-name   { font-size: 13px !important; }
+    .iz-pcard-meta   { font-size: 10px !important; }
+    .iz-pcard-stat .val { font-size: 15px !important; }
+    .iz-pcard-stat .lbl { font-size: 8px !important; }
+    .iz-pcard-actions { padding: 10px 12px !important; gap: 6px !important; }
+    .iz-pcard-info-row { padding: 8px 12px !important; }
+    .iz-pcard-info-item .il { font-size: 8px !important; }
+    .iz-pcard-info-item .iv { font-size: 10px !important; }
+
+    /* ── Alertes pilotage ────────────────────────────────────── */
+    .alert-card { min-height: auto !important; }
+    .alert-count { font-size: 20px !important; }
+    .alert-title { font-size: 11px !important; }
+
+    /* ── Tableaux : cellules très compactes ──────────────────── */
+    .sp-table td,
+    .ip-table td,
+    .sd-city-table td,
+    .comparison-table td,
+    .critical-table td,
+    .detail-table td,
+    .intpay-table td,
+    .role-table td {
+        padding: 6px 8px !important;
+        font-size: 11px !important;
+    }
+
+    .sp-table th,
+    .ip-table th,
+    .sd-city-table th,
+    .comparison-table th,
+    .critical-table th,
+    .intpay-table th,
+    .role-table th {
+        padding: 6px 8px !important;
+        font-size: 9px !important;
+    }
+
+    /* ── Profil expéditeur (liste) ───────────────────────────── */
+    .sp-avatar { width: 30px !important; height: 30px !important; font-size: 11px !important; border-radius: 8px !important; }
+    .sp-name   { font-size: 12px !important; }
+    .sp-email  { font-size: 10px !important; }
+    .sp-phone  { font-size: 10px !important; }
+    .sp-chip   { font-size: 9px !important; padding: 2px 6px !important; }
+
+    /* ── Footer tableaux ─────────────────────────────────────── */
+    .sp-footer,
+    .ip-footer {
+        padding: 8px 12px !important;
+        font-size: 11px !important;
+    }
+
+    /* ── Config nav scroll pills ─────────────────────────────── */
+    .config-nav button {
+        min-height: 32px !important;
+        font-size: 11px !important;
+        padding: 0 10px !important;
+        border-radius: 8px !important;
+    }
+
+    /* ── Rôles check items ───────────────────────────────────── */
+    .role-ck {
+        min-height: 28px !important;
+        padding: 3px 8px !important;
+        font-size: 10px !important;
+        border-radius: 6px !important;
+    }
+
+    .role-ck input { width: 12px !important; height: 12px !important; }
+
+    /* ── Role option (gère dépôts, visible inscription) ─────── */
+    .role-option-item {
+        min-height: 32px !important;
+        padding: 4px 10px !important;
+        font-size: 11px !important;
+    }
+
+    /* ── Formulaire Expéditeur champs ────────────────────────── */
+    .ship-rate-table td,
+    .ship-rate-table th {
+        padding: 6px 8px !important;
+        font-size: 11px !important;
+    }
+    .ship-rate-input { min-height: 32px !important; font-size: 12px !important; }
+
+    /* ── Upload documents ────────────────────────────────────── */
+    .ship-upload {
+        padding: 10px !important;
+    }
+    .ship-upload strong { font-size: 12px !important; }
+    .ship-upload span   { font-size: 10px !important; }
+
+    /* ── Sidebar user section ────────────────────────────────── */
+    .sb-user    { padding: 10px !important; }
+    .sb-uname   { font-size: 12px !important; }
+    .sb-urole   { font-size: 10px !important; }
+    .sb-logout  { min-height: 34px !important; font-size: 11px !important; }
+
+    /* ── Logo sidebar — compact ─────────────────────────────── */
+    .sb-logo-inner {
+        min-height: 56px !important;
+        max-height: 70px !important;
+        padding: 10px 14px !important;
+        margin: 10px !important;
+        border-radius: 12px !important;
+    }
+    .logo-real img {
+        max-height: 42px !important;
+        max-width: 140px !important;
+        object-fit: contain !important;
+    }
+
+    /* ── Page header (topbar h1) ─────────────────────────────── */
+    .tb-left h1 { font-size: 14px !important; }
+}
+
+/* ── Très petits écrans : encore plus compact ─────────────────── */
+@media (max-width: 480px) {
+
+    .izo-page,
+    .depot-page {
+        gap: 6px !important;
+        padding: 6px !important;
+    }
+
+    .mini-card,
+    .config-card,
+    .sp-card,
+    .sd-card,
+    .ship-section,
+    .panel,
+    .stat-card,
+    .icc-card,
+    .izo-pilot-stat,
+    .alert-card {
+        padding: 8px 10px !important;
+    }
+
+    /* KPI encore plus petit sur 375px */
+    .sp-kpi-val,
+    .sd-kpi-val,
+    .integration-kpi-card strong,
+    .stat-card strong,
+    .icc-card strong,
+    .alert-count {
+        font-size: 17px !important;
+    }
+
+    .sp-kpi-icon,
+    .sd-kpi-icon,
+    .kpi-icon,
+    .stat-icon {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 14px !important;
+    }
+
+    /* Titres de section */
+    .section-copy h3,
+    .sd-panel-head h3,
+    .ship-head h3,
+    .mini-card h4 {
+        font-size: 12px !important;
+    }
+
+    /* Headers gradient */
+    .sp-header h2,
+    .ip-header h1,
+    .iz-header h1,
+    .sd-name {
+        font-size: 14px !important;
+    }
+
+    /* Boutons très compacts */
+    .config-btn,
+    .ship-btn,
+    .sd-btn,
+    .sp-btn,
+    .ip-btn,
+    .iz-btn {
+        min-height: 36px !important;
+        font-size: 11px !important;
+        padding: 0 10px !important;
+    }
+
+    /* Nav sidebar */
+    .sb-link {
+        min-height: 38px !important;
+        font-size: 12px !important;
+        padding: 8px 10px !important;
+    }
+
+    .sb-link i { font-size: 16px !important; }
+
+    /* Topbar */
+    .tb-left h1 { font-size: 13px !important; max-width: 120px !important; }
+    .mobile-menu-btn { width: 36px !important; height: 36px !important; font-size: 18px !important; }
+    .tb-bell { width: 36px !important; height: 36px !important; }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   FIXES CRITIQUES DASHBOARDS — textes coupés, montants, grilles
+   Cible : Shipper · Admin · Paiements · Status grids · Caisse
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Règle de base anti-coupure ─────────────────────────────── */
+@media (max-width: 768px) {
+
+    /* Jamais de coupure lettre-par-lettre dans l'app entière */
+    .izo-page *,
+    .depot-page * {
+        word-break: break-word !important;  /* oui aux mots longs */
+        overflow-wrap: break-word !important;
+    }
+
+    /* Sauf les montants et labels courts → jamais de coupure */
+    .sh-kpi-val,
+    .pay-kpi-val,
+    .pay-fin-val,
+    .sh-cash-amt-val,
+    .stat-card strong,
+    .pay-amount-big,
+    .pay-amount-net,
+    .sh-cash-amount,
+    [class*="kpi-val"],
+    [class*="stat-val"],
+    [class*="amount"] {
+        white-space: nowrap !important;
+        word-break: keep-all !important;
+        overflow-wrap: normal !important;
+        /* Taille fluide : lisible sans déborder */
+        font-size: clamp(14px, 5.5vw, 26px) !important;
+        line-height: 1.1 !important;
+    }
+
+    /* Suffixe "DT" toujours sur la même ligne que le chiffre */
+    .sh-kpi-meta,
+    .pay-kpi-meta,
+    .pay-fin-sub {
+        white-space: nowrap !important;
+        font-size: 11px !important;
+    }
+
+    /* Labels de statut → une seule ligne */
+    .sh-status-pill span,
+    .status-name,
+    .pay-br-label,
+    .legend-item span,
+    .sh-b-pending, .sh-b-depot, .sh-b-delivery,
+    .sh-b-success, .sh-b-verify, .sh-b-return {
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        word-break: keep-all !important;
+    }
+
+    /* Titres de sections : coupure correcte au mot, pas à la lettre */
+    .panel-head h3,
+    .sh-perf h4,
+    h3, h4 {
+        word-break: break-word !important;
+        overflow-wrap: break-word !important;
+        hyphens: auto !important;
+    }
+}
+
+/* ── 2. Shipper Dashboard — grilles KPI ────────────────────────── */
+@media (max-width: 768px) {
+
+    /* KPI row : 2 colonnes max */
+    .sh-kpi-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    /* KPI card : plus compact */
+    .sh-kpi {
+        padding: 12px !important;
+        border-radius: 14px !important;
+        min-height: auto !important;
+    }
+
+    .sh-kpi-label {
+        font-size: 9px !important;
+        letter-spacing: .04em !important;
+        word-break: break-word !important;
+    }
+
+    .sh-kpi-val {
+        font-size: clamp(18px, 5vw, 26px) !important;
+        margin-top: 6px !important;
+    }
+
+    .sh-kpi-meta {
+        font-size: 10px !important;
+        margin-top: 3px !important;
+    }
+
+    /* Icône KPI */
+    .sh-kpi i,
+    .sh-kpi .kpi-icon {
+        font-size: 22px !important;
+        width: 36px !important;
+        height: 36px !important;
+    }
+}
+
+/* ── 3. Grille "Répartition des statuts" shipper ───────────────── */
+@media (max-width: 768px) {
+
+    /* 3 colonnes → 2 colonnes */
+    .sh-status-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+    }
+
+    .sh-status-pill {
+        padding: 8px 10px !important;
+        border-radius: 10px !important;
+        font-size: 11px !important;
+        min-height: 44px !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 4px !important;
+    }
+
+    .sh-status-pill span:first-child {
+        /* Le nom du statut */
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        max-width: 100% !important;
+        font-size: 10px !important;
+    }
+}
+
+/* ── 4. Layout shipper dashboard : colonne unique ──────────────── */
+@media (max-width: 768px) {
+
+    /* Row 2 : finance + activité récente → 1 colonne */
+    .sh-row2 {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Caisse du jour : montants sur 1 colonne */
+    .sh-cash-amounts {
+        grid-template-columns: 1fr !important;
+        gap: 8px !important;
+    }
+
+    .sh-cash {
+        padding: 14px !important;
+        border-radius: 14px !important;
+    }
+
+    .sh-cash-amt {
+        padding: 10px 12px !important;
+    }
+
+    .sh-cash-amt-val {
+        font-size: clamp(16px, 5vw, 22px) !important;
+        white-space: nowrap !important;
+    }
+
+    .sh-cash-amt-label {
+        font-size: 9px !important;
+    }
+
+    /* Performance chart : moins haut */
+    .sh-bar-row {
+        height: 60px !important;
+    }
+
+    .sh-perf {
+        padding: 12px !important;
+    }
+}
+
+/* ── 5. Admin Dashboard — stat cards et grilles ────────────────── */
+@media (max-width: 768px) {
+
+    /* Layout principal : 1 colonne */
+    .dashboard-layout,
+    .board-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Stat row admin : 2 cols */
+    .stat-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    /* Stat card */
+    .stat-card {
+        padding: 12px !important;
+        min-height: auto !important;
+        grid-template-columns: minmax(0, 1fr) 38px !important;
+        gap: 8px !important;
+    }
+
+    .stat-card strong {
+        font-size: clamp(18px, 5.5vw, 32px) !important;
+        white-space: nowrap !important;
+        word-break: keep-all !important;
+    }
+
+    .stat-card span {
+        font-size: 10px !important;
+        word-break: break-word !important;
+    }
+
+    .stat-icon {
+        width: 38px !important;
+        height: 38px !important;
+        font-size: 20px !important;
+        border-radius: 12px !important;
+    }
+
+    /* Middle grid : 1 col */
+    .middle-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Panel cards */
+    .panel-card {
+        padding: 12px !important;
+        border-radius: 14px !important;
+    }
+
+    /* Status list admin */
+    .status-list {
+        gap: 6px !important;
+    }
+
+    .status-item {
+        padding: 8px 10px !important;
+        border-radius: 12px !important;
+    }
+
+    .status-name {
+        font-size: 11px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        max-width: 130px !important;
+    }
+
+    .status-count {
+        font-size: 11px !important;
+        min-width: 30px !important;
+        padding: 4px 8px !important;
+    }
+
+    /* Donut chart */
+    .donut-box {
+        width: 140px !important;
+        height: 140px !important;
+    }
+
+    .donut-legend {
+        gap: 6px !important;
+    }
+
+    .legend-item {
+        font-size: 10px !important;
+        padding: 5px 8px !important;
+    }
+}
+
+/* ── 6. Paiements shipper — finance summary ────────────────────── */
+@media (max-width: 768px) {
+
+    /* KPI paiements */
+    .pay-kpi-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    .pay-kpi {
+        padding: 12px !important;
+        border-radius: 12px !important;
+    }
+
+    .pay-kpi-val {
+        font-size: clamp(16px, 5vw, 24px) !important;
+        white-space: nowrap !important;
+    }
+
+    .pay-kpi-label { font-size: 9px !important; }
+    .pay-kpi-meta  { font-size: 10px !important; }
+
+    /* Finance summary : 1 colonne */
+    .pay-finance {
+        grid-template-columns: 1fr !important;
+        padding: 14px !important;
+    }
+
+    .pay-fin-val {
+        font-size: clamp(16px, 5vw, 22px) !important;
+        white-space: nowrap !important;
+        word-break: keep-all !important;
+    }
+
+    .pay-fin-label { font-size: 9px !important; }
+    .pay-fin-sub   { font-size: 10px !important; }
+    .pay-fin-block { padding: 10px 12px !important; }
+
+    /* Breakdown "Répartition des paiements" */
+    .pay-br-item {
+        flex-wrap: nowrap !important;
+        gap: 8px !important;
+    }
+
+    .pay-br-label {
+        font-size: 11px !important;
+        flex: 1 !important;
+        min-width: 0 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    .pay-br-amount {
+        font-size: 11px !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* Table paiements : scroll */
+    .pay-table {
+        min-width: 560px !important;
+    }
+
+    .pay-card {
+        border-radius: 12px !important;
+    }
+}
+
+/* ── 7. Hero shipper (bandeau "Vos livraisons, notre priorité") ── */
+@media (max-width: 768px) {
+
+    .izo-hero-delivery {
+        height: auto !important;
+        min-height: 180px !important;
+        border-radius: 16px !important;
+    }
+
+    .izo-hero-content {
+        width: 100% !important;
+        padding: 20px 16px !important;
+    }
+
+    .izo-hero-actions {
+        flex-direction: column !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+
+    .izo-hero-actions a,
+    .izo-hero-actions button {
+        width: 100% !important;
+        justify-content: center !important;
+        min-height: 44px !important;
+    }
+}
+
+/* ── 8. Très petits écrans 480px ───────────────────────────────── */
+@media (max-width: 480px) {
+
+    /* Shipper KPI : encore plus compact */
+    .sh-kpi-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+    }
+
+    .sh-kpi { padding: 10px !important; }
+
+    .sh-kpi-val {
+        font-size: clamp(16px, 6vw, 20px) !important;
+    }
+
+    /* Status grid : 1 colonne */
+    .sh-status-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 5px !important;
+    }
+
+    /* Admin stat row : 1 colonne */
+    .stat-row {
+        grid-template-columns: 1fr !important;
+    }
+
+    .stat-card strong {
+        font-size: clamp(16px, 6vw, 24px) !important;
+    }
+
+    /* Pay KPI : 1 colonne */
+    .pay-kpi-row {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .pay-kpi-val {
+        font-size: clamp(14px, 6vw, 20px) !important;
+    }
+
+    /* Caisse : montants très compacts */
+    .sh-cash-amt-val {
+        font-size: clamp(14px, 5.5vw, 18px) !important;
+    }
+}
+
+/* ── 9. Très petits écrans 360px ───────────────────────────────── */
+@media (max-width: 360px) {
+
+    .sh-kpi-row {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 4px !important;
+    }
+
+    .sh-kpi { padding: 8px !important; }
+
+    .sh-kpi-val {
+        font-size: clamp(14px, 7vw, 18px) !important;
+    }
+
+    .sh-kpi-label { font-size: 8px !important; }
+
+    .sh-status-grid {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .stat-card {
+        grid-template-columns: 1fr !important; /* 1 col sur 360px */
+    }
+
+    .stat-icon { display: none !important; } /* cacher icône si trop serré */
+
+    .pay-kpi-row {
+        grid-template-columns: 1fr 1fr !important;
+    }
+}
+
+/* ── 10. Bouton flottant tracabilité : ne jamais couvrir le contenu */
+@media (max-width: 768px) {
+
+    #traceFloatBtn {
+        bottom: max(12px, env(safe-area-inset-bottom)) !important;
+        right: 12px !important;
+    }
+
+    /* Espace en bas de page pour que le bouton ne couvre pas le dernier bloc */
+    .izo-page,
+    .depot-page {
+        padding-bottom: calc(70px + env(safe-area-inset-bottom)) !important;
+    }
+}
